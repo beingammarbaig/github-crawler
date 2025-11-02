@@ -3,6 +3,8 @@ import os, time, math, requests, json
 from datetime import datetime, timedelta
 from db import ensure_schema, bulk_upsert, save_checkpoint, get_checkpoint, dump_to_csv
 
+import utils.transport
+import utils.session
 GITHUB_GRAPHQL = "https://api.github.com/graphql"
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")  # provided automatically in Actions via secrets.GITHUB_TOKEN
 HEADERS = {"Authorization": f"bearer {GITHUB_TOKEN}", "Accept": "application/vnd.github+json"}
